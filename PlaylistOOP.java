@@ -6,8 +6,9 @@
 // 1. Muhammad Deryl Feyza        - 2902869771
 // 2. Adinda Maria Viorina Patta  - 2902863175
 // 3. Reva Berliani Nisa          - 2902839573
-// 4. Felix                       - 2902701533
-// 5. Ericedward Damanik          - 3002975670
+// 4. Ericedward Damanik          - 3002975670
+
+import java.util.Scanner;
 
 // Class Lagu merepresentasikan satu objek lagu dalam playlist dengan menerapkan enkapsulasi
 class Lagu {
@@ -21,6 +22,8 @@ class Lagu {
         this.artis = artis;
         this.durasi = durasi;
     }
+
+    // Getter dan Setter (Enkapsulasi) 
 
     // Mengembalikan judul lagu
     public String getJudul() {
@@ -71,6 +74,8 @@ class User {
         this.nama = nama;
     }
 
+    // Getter dan Setter (Enkapsulasi) 
+
     // Mengembalikan nama pengguna
     public String getNama() {
         return nama;
@@ -87,9 +92,66 @@ class User {
     }
 }
 
-// Class Admin (Bagian 2 - Adinda) akan mewarisi class User di sini
+class Admin extends User {
 
-// Class Member (Bagian 3 - Reva) akan mewarisi class User di sini
+    /**
+     * Constructor Admin memanggil constructor superclass User menggunakan super().
+     */
+    public Admin(String nama) {
+        super(nama);
+    }
+
+    /**
+     * Implementasi Polymorphism: menampilkan hak akses khusus Admin Playlist.
+     */
+    @Override
+    public void tampilkanAkses() {
+        System.out.println("\n=== HAK AKSES ADMIN PLAYLIST ===");
+        System.out.println("Nama Admin : " + getNama());
+        System.out.println("Hak Akses  : Menambahkan lagu baru & melihat daftar lagu tersimpan.");
+    }
+
+    /**
+     * Menambahkan objek Lagu baru ke dalam array playlist.
+     * Logika: mengecek apakah kapasitas array masih tersedia; jika ya, simpan lagu
+     * pada indeks jumlahLagu lalu naikkan nilai jumlahLagu sebesar 1.
+     *
+     * @param daftarLagu array penyimpan objek Lagu
+     * @param jumlahLagu jumlah lagu yang saat ini tersimpan
+     * @param laguBaru   objek Lagu yang akan ditambahkan
+     * @return jumlah lagu terbaru setelah penambahan
+     */
+    public int tambahLagu(Lagu[] daftarLagu, int jumlahLagu, Lagu laguBaru) {
+        if (jumlahLagu >= daftarLagu.length) {
+            System.out.println("[!] Playlist sudah penuh (maksimal " + daftarLagu.length + " lagu).");
+            return jumlahLagu;
+        }
+        daftarLagu[jumlahLagu] = laguBaru;
+        jumlahLagu++;
+        System.out.println("[+] Lagu \"" + laguBaru.getJudul() + "\" berhasil ditambahkan ke playlist!");
+        return jumlahLagu;
+    }
+
+    /**
+     * Menampilkan seluruh daftar lagu yang tersimpan dalam array playlist.
+     * Logika: melakukan iterasi dari indeks 0 hingga jumlahLagu - 1 dan mencetak
+     * ringkasan tiap lagu menggunakan getter dari objek Lagu.
+     */
+    public void lihatDaftarLagu(Lagu[] daftarLagu, int jumlahLagu) {
+        System.out.println("\n=== DAFTAR LAGU TERSIMPAN (ADMIN VIEW) ===");
+        if (jumlahLagu == 0) {
+            System.out.println("Playlist masih kosong.");
+            return;
+        }
+        for (int i = 0; i < jumlahLagu; i++) {
+            Lagu lagu = daftarLagu[i];
+            System.out.printf("%d. %s - %s [%.2f menit]%n",
+                    (i + 1), lagu.getJudul(), lagu.getArtis(), lagu.getDurasi());
+        }
+        System.out.println("Total lagu tersimpan: " + jumlahLagu + " / " + daftarLagu.length);
+    }
+}
+
 class Member extends User {
 
     // Constructor untuk menginisialisasi nama Member melalui superclass User
@@ -155,6 +217,115 @@ class Member extends User {
 // Class utama untuk menjalankan program 
 public class PlaylistOOP {
     public static void main(String[] args) {
-        // Implementasi menu dan pemanggilan Admin & Member oleh bagian 5
+        Scanner scanner = new Scanner(System.in);
+
+        // Array playlist dengan kapasitas tetap dan jumlah lagu yang tersimpan
+        final int KAPASITAS = 10;
+        Lagu[] playlist = new Lagu[KAPASITAS];
+        int jumlahLagu = 0;
+
+        // Objek Admin dan Member yang akan digunakan pada menu
+        Admin admin = new Admin("Ericedward Damanik");
+        Member member = new Member("Muhammad Deryl Feyza");
+
+        // Contoh polymorphism: variabel bertipe User menunjuk objek Admin dan Member
+        User[] pengguna = { admin, member };
+
+        // Data contoh agar fitur Member langsung dapat dicoba
+        jumlahLagu = admin.tambahLagu(playlist, jumlahLagu,
+                new Lagu("Cincin", "Hindia", 4.26));
+        jumlahLagu = admin.tambahLagu(playlist, jumlahLagu,
+                new Lagu("Nina", ".Feast", 4.38));
+        jumlahLagu = admin.tambahLagu(playlist, jumlahLagu,
+                new Lagu("Semua Aku Dirayakan", "Nadin Amizah", 5.11));
+
+        boolean berjalan = true;
+        while (berjalan) {
+            System.out.println("\n===== MENU PLAYLIST MUSIK =====");
+            System.out.println("1. Tampilkan hak akses pengguna");
+            System.out.println("2. Admin - Tambah lagu");
+            System.out.println("3. Admin - Lihat daftar lagu");
+            System.out.println("4. Member - Lihat daftar lagu");
+            System.out.println("5. Member - Lihat detail lagu");
+            System.out.println("6. Member - Hitung rata-rata durasi");
+            System.out.println("0. Keluar");
+            System.out.print("Pilih menu: ");
+
+            // Validasi input menu agar program tidak error saat bukan angka
+            if (!scanner.hasNextInt()) {
+                scanner.nextLine();
+                System.out.println("[!] Masukkan angka menu yang valid.");
+                continue;
+            }
+            int pilihan = scanner.nextInt();
+            scanner.nextLine();
+
+            switch (pilihan) {
+                case 1:
+                    // Memanggil method yang sudah di-override dari class User
+                    for (User user : pengguna) {
+                        user.tampilkanAkses();
+                    }
+                    break;
+
+                case 2:
+                    System.out.print("Judul lagu  : ");
+                    String judul = scanner.nextLine();
+                    System.out.print("Artis       : ");
+                    String artis = scanner.nextLine();
+
+                    double durasi = 0;
+                    while (true) {
+                        System.out.print("Durasi (menit): ");
+                        if (scanner.hasNextDouble()) {
+                            durasi = scanner.nextDouble();
+                            scanner.nextLine();
+                            if (durasi > 0) {
+                                break;
+                            }
+                        } else {
+                            scanner.nextLine();
+                        }
+                        System.out.println("[!] Durasi harus berupa angka lebih dari 0.");
+                    }
+
+                    jumlahLagu = admin.tambahLagu(playlist, jumlahLagu,
+                            new Lagu(judul, artis, durasi));
+                    break;
+
+                case 3:
+                    admin.lihatDaftarLagu(playlist, jumlahLagu);
+                    break;
+
+                case 4:
+                    member.lihatDaftarLagu(playlist, jumlahLagu);
+                    break;
+
+                case 5:
+                    if (jumlahLagu == 0) {
+                        System.out.println("\nPlaylist masih kosong.");
+                        break;
+                    }
+                    System.out.print("Masukkan judul lagu yang dicari: ");
+                    String judulCari = scanner.nextLine();
+                    member.lihatDetailLagu(playlist, jumlahLagu, judulCari);
+                    break;
+
+                case 6:
+                    member.hitungRataRataDurasi(playlist, jumlahLagu);
+                    break;
+
+                case 0:
+                    berjalan = false;
+                    System.out.println("\nTerima kasih telah menggunakan program playlist musik!");
+                    break;
+
+                default:
+                    System.out.println("[!] Pilihan menu tidak tersedia.");
+                    break;
+            }
+        }
+
+        scanner.close();
     }
 }
