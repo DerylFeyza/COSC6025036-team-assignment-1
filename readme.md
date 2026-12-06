@@ -43,7 +43,7 @@
 
 **Dependensi:** tidak ada, dikerjakan paling awal.
 
-**Dibutuhkan oleh:** Adinda, Reva, Felix, dan Ericedward.
+**Dibutuhkan oleh:** Adinda, Reva, dan Ericedward.
 
 ### 2. Adinda Maria Viorina Patta — `2902863175`
 
@@ -81,7 +81,7 @@
 
 **Dependensi:** Deryl — membutuhkan `Lagu` dan `User`; Adinda — membutuhkan array playlist.
 
-**Dibutuhkan oleh:** Felix dan Ericedward.
+**Dibutuhkan oleh:** Ericedward.
 
 ### 4. Ericedward Damanik — `3002975670`
 
@@ -97,7 +97,7 @@
 
 - Mengumpulkan file `.java`, screenshot, dan link ke LMS.
 
-**Dependensi:** Deryl, Adinda, Reva, dan Felix — semua bagian harus sudah selesai.
+**Dependensi:** Deryl, Adinda, dan Reva — semua bagian harus sudah selesai.
 
 **Dibutuhkan oleh:** tidak ada, karena ini tahap akhir.
 
@@ -123,12 +123,4 @@
 
 Form AI sudah diisi pada file:
 
-`AI\_Usage\_Declaration\_Form\_EN - MDerylFeyza (Filled).docx`
-
-| Bagian                                   | Memakai AI? | Tool              | Key Prompt                                                                                       |
-| ---------------------------------------- | :---------: | ----------------- | ------------------------------------------------------------------------------------------------ |
-| Idea and content discussion              |   **Yes**   | ChatGPT, DeepSeek | Help plan a fair 5-person jobdesk for the OOP playlist assignment and map the task dependencies. |
-| Text/Script generation                   |     No      | —                 | —                                                                                                |
-| Image/Video/Graphics generation          |     No      | —                 | —                                                                                                |
-| Translation, grammar, and spelling check |     No      | —                 | —                                                                                                |
-| Others                                   |     No      | —                 | —                                                                                                |
+`AI_Usage_Declaration_Form_EN - Group3.pdf`
