@@ -90,6 +90,67 @@ class User {
 // Class Admin (Bagian 2 - Adinda) akan mewarisi class User di sini
 
 // Class Member (Bagian 3 - Reva) akan mewarisi class User di sini
+class Member extends User {
+
+    // Constructor untuk menginisialisasi nama Member melalui superclass User
+    public Member(String nama) {
+        super(nama);
+    }
+
+    // Implementasi Polymorphism: override method tampilkanAkses() dari class User
+    @Override
+    public void tampilkanAkses() {
+        System.out.println("=== Hak Akses Member: " + getNama() + " ===");
+        System.out.println("1. Menelusuri daftar lagu dalam playlist");
+        System.out.println("2. Melihat detail lagu tertentu");
+        System.out.println("3. Menghitung rata-rata durasi lagu dalam playlist");
+    }
+
+    // Fungsi utama: menelusuri dan menampilkan seluruh daftar lagu yang tersimpan dalam array
+    public void lihatDaftarLagu(Lagu[] playlist, int jumlahLagu) {
+        System.out.println("\n--- Daftar Lagu Playlist ---");
+        if (jumlahLagu == 0) {
+            System.out.println("Playlist masih kosong.");
+            return;
+        }
+        // Perulangan untuk menampilkan setiap objek Lagu dari index 0 hingga jumlahLagu - 1
+        for (int i = 0; i < jumlahLagu; i++) {
+            System.out.println((i + 1) + ". " + playlist[i].getJudul() + " - " + playlist[i].getArtis());
+        }
+    }
+
+    // Fungsi utama: mencari dan menampilkan detail lagu tertentu berdasarkan judul
+    public void lihatDetailLagu(Lagu[] playlist, int jumlahLagu, String judulCari) {
+        boolean ditemukan = false;
+        // Mencocokkan judul yang dicari dengan data di array (tidak membedakan huruf besar/kecil)
+        for (int i = 0; i < jumlahLagu; i++) {
+            if (playlist[i].getJudul().equalsIgnoreCase(judulCari)) {
+                System.out.println("\n--- Detail Lagu ---");
+                playlist[i].tampilkanInfo();
+                ditemukan = true;
+                break;
+            }
+        }
+        if (!ditemukan) {
+            System.out.println("\nLagu dengan judul \"" + judulCari + "\" tidak ditemukan.");
+        }
+    }
+
+    // Fungsi utama: menghitung dan menampilkan rata-rata durasi seluruh lagu dalam playlist
+    public void hitungRataRataDurasi(Lagu[] playlist, int jumlahLagu) {
+        if (jumlahLagu == 0) {
+            System.out.println("\nPlaylist masih kosong, rata-rata durasi tidak dapat dihitung.");
+            return;
+        }
+        double totalDurasi = 0;
+        // Menjumlahkan durasi semua lagu yang tersimpan di dalam array
+        for (int i = 0; i < jumlahLagu; i++) {
+            totalDurasi += playlist[i].getDurasi();
+        }
+        double rataRata = totalDurasi / jumlahLagu;
+        System.out.printf("\nRata-rata durasi lagu dalam playlist: %.2f Menit\n", rataRata);
+    }
+}
 
 // Class utama untuk menjalankan program 
 public class PlaylistOOP {
